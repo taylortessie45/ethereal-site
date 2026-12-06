@@ -134,12 +134,30 @@ async function postToDiscord(a) {
       timestamp: a.submittedAt,
     }],
   };
-  try {
-    const r = await fetch(DISCORD_WEBHOOK_URL, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-    });
-    if (!r.ok) console.error('Discord webhook failed:', r.status, await r.text());
-  } catch (e) { console.error('Discord webhook error:', e.message); }
+  discordQueue = discordQueue.then(() => sendWithRetry(body, a.id));
+}
+// Send one at a time and retry, so bursts of applications are not dropped by Discord's rate limit.
+let discordQueue = Promise.resolve();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function sendWithRetry(body, id) {
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    try {
+      const r = await fetch(DISCORD_WEBHOOK_URL, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      });
+      if (r.ok) { await sleep(400); return; }
+      if (r.status === 429) {
+        const j = await r.json().catch(() => ({}));
+        const wait = Math.ceil(((j.retry_after || 2) * 1000) + 250);
+        console.warn(`Discord rate limited (application ${id}), retrying in ${wait} ms`);
+        await sleep(wait); continue;
+      }
+      console.error('Discord webhook failed:', r.status, await r.text());
+      if (r.status < 500) return;
+    } catch (e) { console.error('Discord webhook error:', e.message); }
+    await sleep(1000 * attempt);
+  }
+  console.error(`Gave up posting application ${id} to Discord; it is still saved in /admin.`);
 }
 
 // ---------- API ----------
