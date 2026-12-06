@@ -19,7 +19,10 @@ try {
 const PORT = Number(process.env.PORT) || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const DISCORD_WEBHOOK_URL = process.env.DISCORD_WEBHOOK_URL || '';
-const CLOSE_RAW = (process.env.APPLICATIONS_CLOSE_AT || '').trim();
+// Deadline: close-at.txt in the repo wins (easy to change from GitHub), else the APPLICATIONS_CLOSE_AT env var.
+let CLOSE_FILE = '';
+try { CLOSE_FILE = fs.readFileSync(path.join(__dirname, 'close-at.txt'), 'utf8').trim(); } catch (_) {}
+const CLOSE_RAW = (CLOSE_FILE || process.env.APPLICATIONS_CLOSE_AT || '').trim();
 const CLOSE_AT = CLOSE_RAW ? new Date(CLOSE_RAW) : null;
 if (CLOSE_RAW && isNaN(CLOSE_AT)) console.warn(`APPLICATIONS_CLOSE_AT is not a valid ISO 8601 date ("${CLOSE_RAW}"); ignoring it.`);
 const closesAtISO = () => (CLOSE_AT && !isNaN(CLOSE_AT) ? CLOSE_AT.toISOString() : null);
