@@ -1,129 +1,259 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ethereal · Apply to join</title>
+<title>Ethereal</title>
 <meta name="description" content="Apply to join Ethereal.">
-<meta name="theme-color" content="#0b0a1a">
-<link rel="icon" type="image/jpeg" href="/logo.jpg">
-<link rel="apple-touch-icon" href="/logo.jpg">
-<meta property="og:image" content="/logo.jpg">
-<link rel="stylesheet" href="/styles.css">
+<!-- Link preview (X, Discord) -->
+<meta property="og:title" content="Ethereal">
+<meta property="og:description" content="Apply to join Ethereal.">
+<meta property="og:image" content="/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Etherealweb3_">
+<meta name="twitter:image" content="/og.png">
+<link rel="icon" href="/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: quiet, exclusive, like a private invitation
+   IDEA: a membership scroll handed out under the night sky
+   PICTURE: the glowing E crest above one glass card holding every question
+   COLOUR and TYPE: slate night, cyan #4fd1ff to violet #b48cff glow; Cinzel title, Inter body
+   LAYOUT: one centred column, max 640px, all on one page */
+:root{color-scheme:dark;--bg:#14141c;--ink:#ecebf5;--soft:#a5a3bd;--line:#2e2e42;--cyan:#4fd1ff;--violet:#b48cff;--err:#ff8098}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1100px 620px at 50% -8%,#262638 0,var(--bg) 62%) var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<div class="sky" aria-hidden="true">
-  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-  <div class="stars"></div>
-</div>
 
-<header class="topbar">
-  <a class="brand" href="/"><img src="/logo.jpg" alt="" width="34" height="34"><span>Ethereal</span></a>
-  <nav>
-    <a class="icon-link" href="https://x.com/Etherealweb3_" target="_blank" rel="noopener noreferrer" aria-label="Ethereal on X (@Etherealweb3_)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg></a>
-    <a class="btn-sm" aria-label="Join Ethereal on Discord" href="https://discord.gg/nZYb5DTMH" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.8ZM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><span>Join Ethereal</span></a>
-  </nav>
+<style>
+.stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.55}
+.hero{padding:64px 0 36px;text-align:center}
+.logo{display:block;width:104px;height:104px;margin:0 auto 26px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px #ffffff1f,0 0 50px -4px #4fd1ff66,0 0 90px -10px #b48cff55;animation:glow 6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 1px #ffffff1f,0 0 64px -2px #4fd1ff88,0 0 120px -8px #b48cff77}}
+.hero h1,.done h2{font-family:Cinzel,Georgia,serif;font-weight:600;margin:0}
+.hero h1{font-size:clamp(40px,8vw,60px);line-height:1;letter-spacing:.07em;background:linear-gradient(180deg,#fff 30%,#b9c3e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rule{width:56px;height:1px;margin:20px auto;background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),transparent)}
+.timer{margin-top:30px}
+.tl{margin:0 0 12px;color:var(--soft);font-size:14px;letter-spacing:.04em}
+.clock{display:inline-flex;align-items:flex-start;gap:10px}
+.clock i{font-style:normal;font-size:clamp(28px,6vw,38px);line-height:1.5;color:#ffffff40;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.u{display:flex;flex-direction:column;align-items:center;gap:8px}
+.u b{display:block;min-width:2.1em;padding:10px 6px;border-radius:14px;font:600 clamp(28px,6vw,38px)/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;background:linear-gradient(#22223a,#191926) padding-box,linear-gradient(160deg,#4fd1ff77,#ffffff10 50%,#b48cff77) border-box;border:1px solid transparent;box-shadow:0 10px 30px -14px #4fd1ff88}
+.u b.tick{animation:tick .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tick{from{transform:translateY(-6px);opacity:.4}}
+.u span{font-size:12px;color:#7f7d99;letter-spacing:.06em}
+.closed{text-align:center;padding:8px 0 56px;display:none}
+.closed.show{display:block}
+.closed h2{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:clamp(24px,5vw,32px);margin:0 0 10px}
+.closed p{color:var(--soft);margin:0}
+</style>
+<svg class="stars" aria-hidden="true" id="stars"></svg>
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="/logo.jpg" alt="Ethereal logo" width="104" height="104">
+    <h1>Ethereal</h1>
+    <div class="timer" id="timer" aria-live="off">
+      <p class="tl" id="tl">Applications close in</p>
+      <div class="clock">
+        <div class="u"><b id="th">48</b><span>hours</span></div><i>:</i>
+        <div class="u"><b id="tm">00</b><span>minutes</span></div><i>:</i>
+        <div class="u"><b id="ts">00</b><span>seconds</span></div>
+      </div>
+    </div>
+  </div>
 </header>
 
+<style>
+.card{border-radius:22px;padding:clamp(22px,5vw,44px);margin-bottom:36px;background:linear-gradient(#1d1d29e6,#181822f2) padding-box,linear-gradient(140deg,#4fd1ff66,#ffffff14 35%,#ffffff0a 65%,#b48cff66) border-box;border:1px solid transparent;box-shadow:0 40px 90px -50px #4fd1ff66;backdrop-filter:blur(12px)}
+.f{margin-bottom:26px}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:8px;letter-spacing:.01em}
+.req{color:var(--err)}
+.count{float:right;font-weight:400;color:#7f7d99;font-size:13px}
+input[type=text],input[type=url],textarea{width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:#12121acc;border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-height:48px;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{border-color:#4fd1ff99;box-shadow:0 0 0 4px #4fd1ff14;outline:none}
+::placeholder{color:#6d6b86}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.bad{border-color:var(--err)!important}
+.msg{font-size:14px;color:var(--err);margin:4px 0 0;display:none}
+.bad~.msg{display:block}
+.hp{position:absolute;left:-9999px}
+.task{border:1px solid #4fd1ff33;background:linear-gradient(135deg,#4fd1ff0d,#b48cff12);border-radius:16px;padding:22px;margin:8px 0 30px}
+.task h2{font-size:17px;font-weight:600;margin:0 0 6px}
+.task p{margin:0 0 16px;color:var(--soft);font-size:15px}
+.qt{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid #4fd1ff77;color:var(--ink);font-weight:600;background:#4fd1ff0a}
+.qt:hover{background:#4fd1ff1a}
+.btn{position:relative;overflow:hidden;width:100%;min-height:54px;border:0;border-radius:14px;background:linear-gradient(135deg,#3fb8ff,#9a7cff);color:#fff;font:600 16px Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 14px 40px -14px #4fd1ffaa,inset 0 1px 0 #ffffff40;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(-100%);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.btn[disabled]{opacity:.6;cursor:wait}
+.status{margin:14px 0 0;font-size:15px;text-align:center;color:var(--err)}
+</style>
 <main class="wrap">
-  <section class="hero">
-    <img class="logo" src="/logo.jpg" alt="Ethereal logo" width="112" height="112">
-    <p class="eyebrow">✦ Applications open</p>
-    <h1>Ethereal</h1>
-    <p class="lede">Connecting innovators and dreamers. Together, we build. Tell us who you are.</p>
-    <div class="ctas">
-      <a class="cta" href="#apply">Apply to join</a>
-      <a class="cta ghost" href="https://discord.gg/nZYb5DTMH" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.8ZM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Join Ethereal</a>
-    </div>
-    <div id="countdown" class="countdown" hidden aria-live="off">
-      <p class="cd-label">Applications close in</p>
-      <div class="cd-units">
-        <div><span id="cd-d">0</span><small>days</small></div>
-        <div><span id="cd-h">00</span><small>hours</small></div>
-        <div><span id="cd-m">00</span><small>min</small></div>
-        <div><span id="cd-s">00</span><small>sec</small></div>
-      </div>
-      <p class="cd-when" id="cd-when"></p>
-    </div>
-    <p class="founder">Founded by <a href="https://x.com/tenacious_ar" target="_blank" rel="noopener noreferrer">@tenacious_ar</a> · <a href="https://x.com/Etherealweb3_" target="_blank" rel="noopener noreferrer">@Etherealweb3_</a></p>
-  </section>
+<form class="card" id="app" novalidate>
+  <div class="f"><label for="discord">What's your Discord username? <span class="req">*</span></label><input id="discord" type="text" maxlength="40" placeholder="e.g. ar_eth" autocomplete="off"><p class="msg">Please enter your Discord username.</p></div>
+  <div class="f"><label for="x">What's your X (Twitter) username? <span class="req">*</span></label><input id="x" type="text" maxlength="40" placeholder="@yourhandle" autocomplete="off"><p class="msg">Please enter your X username.</p></div>
+  <div class="f"><label for="why">Why do you want to join Ethereal? <span class="req">*</span><span class="count" id="whyC">0/1000</span></label><textarea id="why" maxlength="1000"></textarea><p class="msg">Please write a little more (20+ characters).</p></div>
+  <div class="f"><label for="value">What value can you bring to Ethereal? <span class="req">*</span><span class="count" id="valueC">0/1000</span></label><textarea id="value" maxlength="1000"></textarea><p class="msg">Please write a little more (20+ characters).</p></div>
+  <div class="f"><label for="about">Tell us a little about yourself. <span class="req">*</span><span class="count" id="aboutC">0/1000</span></label><textarea id="about" maxlength="1000"></textarea><p class="msg">Please write a little more (20+ characters).</p></div>
 
-  <section id="apply" class="panel">
-    <form id="form" novalidate>
-      <h2>Your application</h2>
-      <p class="hint">Five questions. Takes about two minutes.</p>
+  <div class="task">
+    <h2>Optional: boost your chances</h2>
+    <p>Quote our application tweet and tell people what you like about Ethereal. Applicants who do this have a higher chance to join.</p>
+    <a class="qt" id="qtBtn" href="https://x.com/Etherealweb3_" target="_blank" rel="noopener">Quote the tweet on X</a>
+  </div>
 
-      <div class="row two">
-        <div class="field">
-          <label for="discord">What's your Discord username?</label>
-          <input id="discord" name="discord" autocomplete="off" placeholder="e.g. lunar.drift" maxlength="37" required>
-          <small class="err" data-for="discord"></small>
-        </div>
-        <div class="field">
-          <label for="x">What's your X (Twitter) username?</label>
-          <div class="prefix"><span>@</span><input id="x" name="x" autocomplete="off" placeholder="yourhandle" maxlength="16" required></div>
-          <small class="err" data-for="x"></small>
-        </div>
-      </div>
+  <div class="hp" aria-hidden="true"><label for="site">Leave empty</label><input id="site" type="text" tabindex="-1" autocomplete="off"></div>
 
-      <div class="field">
-        <label for="why">Why do you want to join Ethereal?</label>
-        <p class="help" id="why-help">Tell us what interests you about our community and why you'd like to be part of it.</p>
-        <textarea id="why" aria-describedby="why-help" name="why" rows="4" maxlength="1500" required></textarea>
-        <div class="meta"><small class="err" data-for="why"></small><small class="count" data-for="why">0 / 1500</small></div>
-      </div>
+  <button class="btn" id="send" type="submit">Submit application</button>
+  <p class="status" id="status" role="status"></p>
+</form>
 
-      <div class="field">
-        <label for="value">What value can you bring to Ethereal?</label>
-        <p class="help" id="value-help">How do you see yourself contributing to the community?</p>
-        <textarea id="value" aria-describedby="value-help" name="value" rows="4" maxlength="1500" required></textarea>
-        <div class="meta"><small class="err" data-for="value"></small><small class="count" data-for="value">0 / 1500</small></div>
-      </div>
+<style>
+.done{display:none;text-align:center;padding:12px 0 48px}
+.done.show{display:block;animation:rise .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.done h2{font-size:clamp(26px,5.5vw,36px);letter-spacing:.04em}
+.done p{color:var(--soft);margin:0 auto;max-width:26em}
+</style>
+<section class="closed" id="closed">
+  <h2>Applications are closed</h2>
+  <p>Thank you for your interest. Follow <a href="https://x.com/Etherealweb3_" target="_blank" rel="noopener">@Etherealweb3_</a> for the next round.</p>
+</section>
 
-      <div class="field">
-        <label for="about">Tell us a little about yourself.</label>
-        <p class="help" id="about-help">Share a brief introduction, including your interests, experience, or what you're currently working on.</p>
-        <textarea id="about" aria-describedby="about-help" name="about" rows="4" maxlength="1500" required></textarea>
-        <div class="meta"><small class="err" data-for="about"></small><small class="count" data-for="about">0 / 1500</small></div>
-      </div>
-
-      <!-- honeypot: hidden from humans -->
-      <div class="hp" aria-hidden="true">
-        <label for="website">Website</label>
-        <input id="website" name="website" tabindex="-1" autocomplete="off">
-      </div>
-
-      <p class="form-error" id="formError" role="alert"></p>
-      <button type="submit" id="submit"><span>Submit application</span></button>
-    </form>
-
-    <div id="closed" class="success closed" hidden>
-      <img class="check" src="/logo.jpg" alt="" width="72" height="72">
-      <h2>Applications are now closed.</h2>
-      <p>Thank you for your interest in Ethereal!</p>
-      <p class="cd-when" id="closed-when"></p>
-      <a class="cta discord" href="https://discord.gg/nZYb5DTMH" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.8ZM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Join our Discord</a>
-      <p><a href="https://discord.gg/nZYb5DTMH" target="_blank" rel="noopener noreferrer">https://discord.gg/nZYb5DTMH</a></p>
-    </div>
-
-    <div id="success" class="success" hidden>
-      <img class="check" src="/logo.jpg" alt="" width="72" height="72">
-      <h2>Thank you for applying to join Ethereal!</h2>
-      <p>Ethereal is a public server, so everyone is welcome to join.</p>
-      <p>Make sure you join our Discord server:<br><a href="https://discord.gg/nZYb5DTMH" target="_blank" rel="noopener noreferrer">https://discord.gg/nZYb5DTMH</a></p>
-      <a class="cta discord" href="https://discord.gg/nZYb5DTMH" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.8ZM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Join our Discord</a>
-      <p>Once applications are reviewed, selected applicants will receive their roles manually.</p>
-      <p>Thank you for taking the time to apply and for showing interest in becoming part of Ethereal.</p>
-      <p class="luck">Good luck!</p>
-    </div>
-  </section>
-
-  <footer>
-    <a class="cta ghost small" href="https://discord.gg/nZYb5DTMH" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.8ZM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Join Ethereal</a>
-    <p><a href="https://x.com/Etherealweb3_" target="_blank" rel="noopener noreferrer">@Etherealweb3_</a> · Founded by <a href="https://x.com/tenacious_ar" target="_blank" rel="noopener noreferrer">@tenacious_ar</a></p>
-    <p>© <span id="yr"></span> Ethereal</p>
-  </footer>
+<section class="done" id="done" aria-live="polite">
+  <h2>You're in the queue</h2>
+  <div class="rule"></div>
+  <p id="doneMsg">Your application has been received. The core team reads every one, and we'll reach out on Discord.</p>
+  <a class="btn" style="display:block;max-width:280px;margin:28px auto 0;line-height:54px;text-align:center;color:#fff" href="https://discord.gg/nZYb5DTMH" target="_blank" rel="noopener">Join our Discord</a>
+</section>
 </main>
-<script src="/app.js"></script>
+
+<style>
+footer{color:#7f7d99;font-size:13px;text-align:center;padding:0 16px 40px}
+</style>
+<footer><a href="https://x.com/Etherealweb3_" target="_blank" rel="noopener">@Etherealweb3_</a> · Questions? <a href="https://x.com/tenacious_ar" target="_blank" rel="noopener">@tenacious_ar</a></footer>
+
+<script>
+{
+// Applications are sent to the server (/api/apply), which posts them to Discord.
+// The Discord webhook stays secret in Render's DISCORD_WEBHOOK_URL setting.
+// 1) Paste the link to your application tweet (the one people should quote):
+const TWEET_URL = "PASTE_YOUR_TWEET_LINK_HERE";
+// 2) Fallback launch time in Bangladesh time (used only if APPLICATIONS_CLOSE_AT is not set on the server) (year-month-day hour:minute, 24-hour clock).
+//    Applications close exactly 48 hours after this. Example: "2026-12-07 20:00"
+const LAUNCH_TIME = "2026-12-07 00:00";
+const HOURS_OPEN = 48;
+
+const $ = id => document.getElementById(id);
+const val = id => $(id).value.trim();
+const mark = (id, ok) => { $(id).classList.toggle("bad", !ok); return ok; };
+const LONG = ["why", "value", "about"];
+
+{
+  let s = "", seed = 7;
+  const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 80; i++) {
+    const c = r() < .5 ? "#4fd1ff" : (r() < .5 ? "#b48cff" : "#ffffff");
+    s += `<circle cx="${(r() * 100).toFixed(2)}%" cy="${(r() * 100).toFixed(2)}%" r="${(r() * 1.2 + .3).toFixed(2)}" fill="${c}" opacity="${(r() * .6 + .2).toFixed(2)}"/>`;
+  }
+  $("stars").innerHTML = s;
+}
+
+if (!TWEET_URL.startsWith("PASTE")) {
+  const text = "I just applied to join @Etherealweb3_. What I like about Ethereal: ";
+  $("qtBtn").href = "https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(TWEET_URL);
+}
+
+for (const id of LONG) {
+  $(id).addEventListener("input", () => { $(id + "C").textContent = $(id).value.length + "/1000"; });
+}
+
+function validate() {
+  let ok = true;
+  ok = mark("discord", val("discord").length > 1) && ok;
+  ok = mark("x", val("x").replace(/^@/, "").length > 0) && ok;
+  for (const id of LONG) ok = mark(id, val(id).length >= 20) && ok;
+  return ok;
+}
+
+// Countdown
+const parseBD = t => { const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})$/.exec(t.trim()); return m ? Date.UTC(+m[1], m[2] - 1, +m[3], m[4] - 6, +m[5]) : NaN; };
+let launchMs = parseBD(LAUNCH_TIME);
+let endMs = isNaN(launchMs) ? NaN : launchMs + HOURS_OPEN * 3600 * 1000;
+fetch("/api/status", { cache: "no-store" }).then(r => r.json()).then(st => {
+  if (st && st.closesAt) { endMs = Date.parse(st.closesAt); launchMs = endMs - HOURS_OPEN * 3600 * 1000; }
+  if (st && st.open === false && st.closesAt) { endMs = Math.min(endMs, Date.now()); }
+  tick();
+}).catch(() => {});
+const pad = n => String(n).padStart(2, "0");
+let closed = false;
+function setDigit(id, v) { const el = $(id); if (el.textContent !== v) { el.textContent = v; el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); } }
+function tick() {
+  if (isNaN(endMs)) return; // launch time not set yet: shows 48:00:00
+  const now = Date.now();
+  if (now < launchMs) { $("tl").textContent = "Applications open soon"; return; }
+  $("tl").textContent = "Applications close in";
+  let left = Math.max(0, Math.floor((endMs - now) / 1000));
+  setDigit("th", pad(Math.floor(left / 3600)));
+  setDigit("tm", pad(Math.floor(left % 3600 / 60)));
+  setDigit("ts", pad(left % 60));
+  if (left === 0 && !closed) {
+    closed = true;
+    $("timer").style.display = "none";
+    $("app").style.display = "none";
+    $("closed").classList.add("show");
+  }
+}
+tick();
+setInterval(tick, 1000);
+
+function finish(msg) {
+  if (msg) $("doneMsg").textContent = msg;
+  $("app").style.display = "none";
+  $("done").classList.add("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+const clip = (s, n) => (s || "-").slice(0, n);
+
+$("app").addEventListener("submit", async e => {
+  e.preventDefault();
+  const status = $("status");
+  status.textContent = "";
+  if (closed || (!isNaN(endMs) && Date.now() > endMs)) { status.textContent = "Applications are closed."; return; }
+  if (!validate()) { status.textContent = "Please fix the highlighted questions."; const f = document.querySelector(".bad"); if (f) f.focus(); return; }
+
+  let last = 0; try { last = +localStorage.getItem("eth_applied") || 0; } catch (_) {}
+  if (Date.now() - last < 10 * 60 * 1000) { status.textContent = "You already applied a moment ago. Please wait before sending again."; return; }
+
+  $("send").disabled = true; $("send").textContent = "Sending...";
+  try {
+    const res = await fetch("/api/apply", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ discord: val("discord"), x: val("x").replace(/^@/, ""), why: val("why"), value: val("value"), about: val("about"), website: val("site") }) });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 403 || data.closed) { closed = true; $("timer").style.display = "none"; $("app").style.display = "none"; $("closed").classList.add("show"); return; }
+    if (!res.ok || !data.ok) {
+      if (data.errors) { for (const k of Object.keys(data.errors)) if ($(k)) $(k).classList.add("bad"); status.textContent = Object.values(data.errors)[0]; }
+      else status.textContent = data.error || "Something went wrong. Please try again in a minute.";
+      return;
+    }
+    try { localStorage.setItem("eth_applied", String(Date.now())); } catch (_) {}
+    finish();
+  } catch (err) {
+    status.textContent = "Something went wrong. Please try again in a minute.";
+  } finally { $("send").disabled = false; $("send").textContent = "Submit application"; }
+});
+}
+</script>
 </body>
 </html>
