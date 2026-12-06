@@ -86,6 +86,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
 .msg{font-size:14px;color:var(--err);margin:4px 0 0;display:none}
 .bad~.msg{display:block}
 .hp{position:absolute;left:-9999px}
+.dc{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 16px;margin:0 0 28px;border-radius:14px;background:#5865f214;border:1px solid #5865f255}
+.dc p{margin:0;font-size:15px;color:var(--soft);flex:1 1 220px}
+.dc strong{color:var(--ink);font-weight:600}
+.dcb{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;background:#5865f2;color:#fff;font-weight:600;font-size:15px;white-space:nowrap}
+.dcb:hover{background:#4752c4}
 .task{border:1px solid #4fd1ff33;background:linear-gradient(135deg,#4fd1ff0d,#b48cff12);border-radius:16px;padding:22px;margin:8px 0 30px}
 .task h2{font-size:17px;font-weight:600;margin:0 0 6px}
 .task p{margin:0 0 16px;color:var(--soft);font-size:15px}
@@ -100,6 +105,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
 </style>
 <main class="wrap">
 <form class="card" id="app" novalidate>
+  <div class="dc">
+    <p><strong>Join our Discord first.</strong> Accepted members get their role there.</p>
+    <a class="dcb" href="https://discord.gg/wn2pH2yP7" target="_blank" rel="noopener">Join Discord</a>
+  </div>
   <div class="f"><label for="discord">What's your Discord username? <span class="req">*</span></label><input id="discord" type="text" maxlength="40" placeholder="e.g. ar_eth" autocomplete="off"><p class="msg">Please enter your Discord username.</p></div>
   <div class="f"><label for="x">What's your X (Twitter) username? <span class="req">*</span></label><input id="x" type="text" maxlength="40" placeholder="@yourhandle" autocomplete="off"><p class="msg">Please enter your X username.</p></div>
   <div class="f"><label for="why">Why do you want to join Ethereal? <span class="req">*</span><span class="count" id="whyC">0/1000</span></label><textarea id="why" maxlength="1000"></textarea><p class="msg">Please write a little more (20+ characters).</p></div>
@@ -133,7 +142,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
 <section class="done" id="done" aria-live="polite">
   <h2>You're in the queue</h2>
   <div class="rule"></div>
-  <p id="doneMsg">Your application has been received. The core team reads every one, and we'll reach out on Discord.</p>
+  <p id="doneMsg">Application received. Make sure you've joined our Discord: roles are given there after review.</p>
   <a class="btn" style="display:block;max-width:280px;margin:28px auto 0;line-height:54px;text-align:center;color:#fff" href="https://discord.gg/wn2pH2yP7" target="_blank" rel="noopener">Join our Discord</a>
 </section>
 </main>
