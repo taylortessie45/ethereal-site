@@ -15,7 +15,7 @@ Tiny Node.js + Express backend (only dependency: `express`).
 ## Links
 - Community X: [@Etherealweb3_](https://x.com/Etherealweb3_)
 - Founder: [@tenacious_ar](https://x.com/tenacious_ar)
-- Discord: https://discord.gg/nZYb5DTMH ("Join Ethereal" button in the header, hero, footer and success screen)
+- Discord: https://discord.gg/wn2pH2yP7 ("Join Ethereal" button in the header, hero, footer and success screen)
 
 To change them, edit `public/index.html` (search for `discord.gg` / `x.com`).
 The logo / favicon is `public/logo.jpg` (the @Etherealweb3_ X profile picture, 400×400); replace the file to change it.
